@@ -1,0 +1,72 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    container_name: ai-incident-app
+    ports:
+      - "8501:8501"
+      - "8001:8001"
+    volumes:
+      - ../data:/app/data
+      - ../vectorstore:/app/vectorstore
+      - ../models:/app/models
+    env_file:
+      - ../.env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - incident_net
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: ai-incident-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ../monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    restart: unless-stopped
+    networks:
+      - incident_net
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: ai-incident-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_SECURITY_ADMIN_PASSWORD:-admin123}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - ../monitoring/grafana/dashboard.json:/var/lib/grafana/dashboards/dashboard.json:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+    networks:
+      - incident_net
+
+  nginx:
+    image: nginx:alpine
+    container_name: ai-incident-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app
+      - prometheus
+      - grafana
+    restart: unless-stopped
+    networks:
+      - incident_net
+
+networks:
+  incident_net:
+    driver: bridge

@@ -1,0 +1,11 @@
+graph TD
+    START([START]) --> classify_ticket[classify_ticket\nML Classifier]
+    classify_ticket --> retrieve_incidents[retrieve_incidents\nFAISS RAG Search]
+    classify_ticket --> analyze_logs[analyze_logs\nLog Analysis Agent]
+    retrieve_incidents --> generate_rca[generate_rca\nRoot Cause Analysis Agent]
+    analyze_logs --> generate_rca
+    generate_rca -->|confidence >= 0.80 & no CRITICAL| solution_agent[solution_agent\nSolution Recommendation Agent]
+    generate_rca -->|confidence < 0.80 or CRITICAL| escalation_agent[escalation_agent\nEscalation Agent]
+    solution_agent --> generate_final_report[generate_final_report\nIncident Report Builder]
+    escalation_agent --> generate_final_report
+    generate_final_report --> END([END])

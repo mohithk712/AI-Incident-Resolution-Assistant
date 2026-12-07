@@ -1,0 +1,58 @@
+# ==============================================================================
+# AI Incident Resolution Assistant - Consolidated Production Requirements
+# Python >= 3.11 recommended
+#
+# KNOWN COMPATIBILITY NOTES & CONFLICT RESOLUTIONS:
+# 1. torch vs faiss-cpu:
+#    - Pin faiss-cpu==1.9.0 and torch==2.4.1 (CPU wheel on Linux/macOS).
+#    - Avoid mixing numpy>=2.0 with older faiss/torch builds; numpy==1.26.4 is pinned.
+# 2. transformers vs langchain-huggingface:
+#    - langchain-huggingface==0.1.2 requires transformers>=4.44.0 and
+#      sentence-transformers>=3.0.0. Pinned versions below are mutually verified.
+# 3. pydantic v1 vs v2:
+#    - LangChain 0.3.x and LangGraph 0.2.x natively require pydantic>=2.7.4,<3.0.0.
+#    - All BaseModel schemas in agents/ use Pydantic v2 (model_dump()).
+# 4. spaCy English model:
+#    - 'en_core_web_sm' is NOT installed via pip requirements; run:
+#      python -m spacy download en_core_web_sm  (automated in setup_env.sh)
+# ==============================================================================
+
+# --- Phase 2: ML Ticket Classification & NLP ---
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.5.2
+xgboost==2.1.2
+lightgbm==4.5.0
+joblib==1.4.2
+nltk==3.9.1
+spacy==3.8.2
+
+# --- Phase 3: Knowledge Base & Embeddings (FAISS + HuggingFace) ---
+langchain==0.3.7
+langchain-core==0.3.18
+langchain-community==0.3.7
+langchain-huggingface==0.1.2
+faiss-cpu==1.9.0
+sentence-transformers==3.3.0
+
+# --- Phases 4-7: Multi-Agent LLM Pipeline & Structured Outputs ---
+pydantic==2.9.2
+transformers==4.46.2
+torch==2.4.1
+accelerate==1.1.1
+
+# --- Phase 8: LangGraph Multi-Agent Workflow Orchestrator ---
+langgraph==0.2.48
+
+# --- Phase 9: Streamlit Frontend & Reporting ---
+streamlit==1.40.1
+streamlit-extras==0.5.0
+plotly==5.24.1
+fpdf2==2.8.1
+
+# --- Phase 10: MLOps, Observability, Monitoring & Testing ---
+langsmith==0.1.143
+prometheus-client==0.21.0
+python-dotenv==1.0.1
+pytest==8.3.3
+pytest-cov==6.0.0

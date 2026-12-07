@@ -1,0 +1,73 @@
+ticket_id,ticket_description,category
+T1001,"Cannot connect to VPN after Windows security update",Network
+T1002,"Email not syncing on Outlook desktop client",Email
+T1003,"Laptop screen flickering intermittently on external monitor",Hardware
+T1004,"Unable to login to employee portal due to invalid credentials loop",Authentication
+T1005,"Printer not found on corporate office network",Network
+T1006,"Database queries running extremely slow on reporting cluster",Database
+T1007,"REST API returning 500 internal server errors under load",Application
+T1008,"VPN handshake failed with authentication timeout error",Network
+T1009,"Outgoing emails stuck in outbox with SMTP relay error",Email
+T1010,"Workstation fan making loud grinding noise and overheating",Hardware
+T1011,"SSO multi-factor authentication prompt not arriving on mobile",Authentication
+T1012,"PostgreSQL connection pool exhausted during nightly ETL batch",Database
+T1013,"Billing microservice crashing with out of memory exception",Application
+T1014,"Wi-Fi keeps dropping every ten minutes on 4th floor",Network
+T1015,"Shared mailbox permissions missing for new support team member",Email
+T1016,"USB-C docking station fails to charge laptop or detect ethernet",Hardware
+T1017,"LDAP directory synchronization failed for newly onboarded staff",Authentication
+T1018,"Deadlock detected on orders table during checkout spike",Database
+T1019,"Frontend dashboard throws uncaught TypeError after latest release",Application
+T1020,"DNS resolution failing for internal.company.com hostnames",Network
+T1021,"Calendar invites not delivering to external partner domains",Email
+T1022,"Keyboard keys unresponsive after firmware update on ThinkPad",Hardware
+T1023,"Account locked out repeatedly after corporate password rotation",Authentication
+T1024,"MySQL replication lag exceeding 300 seconds on read replica",Database
+T1025,"Background worker queue backed up with unhandled JSON parse errors",Application
+T1026,"High packet loss and latency to regional data center gateway",Network
+T1027,"Email attachments larger than 5MB bouncing back undelivered",Email
+T1028,"Battery draining from 100 percent to zero in under forty minutes",Hardware
+T1029,"OAuth token refresh failing with expired signing certificate",Authentication
+T1030,"Disk space 95 percent full on primary database WAL volume",Database
+T1031,"Payment gateway webhook returning 502 bad gateway intermittently",Application
+T1032,"Firewall blocking outbound SSH connections to staging bastion",Network
+T1033,"Spam filter quarantining legitimate vendor invoice emails",Email
+T1034,"Monitor display stays black when waking workstation from sleep",Hardware
+T1035,"Active Directory Kerberos ticket expired on remote desktop login",Authentication
+T1036,"Database index corruption causing full table scans on users table",Database
+T1037,"Memory leak in Node.js reporting service causing container restarts",Application
+T1038,"Corporate VPN splits tunnel incorrectly blocking intranet sites",Network
+T1039,"Outlook crashes immediately when searching archived folders",Email
+T1040,"SSD SMART warning reporting imminent drive failure on workstation",Hardware
+T1041,"User role permissions not updating after Okta group reassignment",Authentication
+T1042,"SQL server backup job failing with transaction log full error",Database
+T1043,"File upload endpoint timing out for PDF documents over 10MB",Application
+T1044,"SSL certificate expired on internal reverse proxy load balancer",Network
+T1045,"IMAP authentication failing on mobile mail client after policy change",Email
+T1046,"Webcam not detected by video conferencing desktop application",Hardware
+T1047,"Password reset link returns invalid or expired token immediately",Authentication
+T1048,"Read-only database failover triggered unexpectedly on primary node",Database
+T1049,"Search service returning stale results after Elasticsearch reindex",Application
+T1050,"Switch port flapping causing intermittent ethernet disconnects",Network
+T1051,"Distribution list bouncing messages with recipient limit exceeded",Email
+T1052,"Power supply unit failure on rack server in lab closet",Hardware
+T1053,"SAML assertion signature verification failed on HR SaaS login",Authentication
+T1054,"Database query planner picking inefficient nested loop join",Database
+T1055,"Export to CSV feature hanging indefinitely on large analytics view",Application
+T1056,"BGP route flap causing packet drops to cloud VPC subnet",Network
+T1057,"Exchange autodiscover failing for new Outlook profile setup",Email
+T1058,"Touchpad cursor jumping erratically while charger is plugged in",Hardware
+T1059,"Two-factor hardware security key not recognized during login",Authentication
+T1060,"Connection refused on port 5432 after database minor version patch",Database
+T1061,"Unhandled null pointer exception in order fulfillment microservice",Application
+T1062,"VPN client stuck at connecting stage on macOS Sequoia update",Network
+T1063,"DKIM signature failure causing marketing emails to hit spam",Email
+T1064,"Laptop failing to boot with NVMe boot device not found error",Hardware
+T1065,"Service account API token revoked breaking CI/CD login step",Authentication
+T1066,"Database connection timeout under concurrent reporting queries",Database
+T1067,"GraphQL API returning partial null payloads after schema deploy",Application
+T1068,"DHCP server pool exhausted preventing new laptops getting IP",Network
+T1069,"Outlook rules not firing automatically on incoming support alerts",Email
+T1070,"External display resolution locked at 1024x768 over HDMI",Hardware
+T1071,"Biometric Windows Hello login failing after BIOS update",Authentication
+T1072,"Slow lock contention on inventory table during flash sale",Database

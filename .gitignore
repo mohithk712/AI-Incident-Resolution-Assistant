@@ -1,0 +1,35 @@
+# Dependencies & build outputs
+node_modules/
+build/
+dist/
+coverage/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!AI-Incident-Resolution/deployment/.env.example
+
+# Python caches, virtualenvs & generated artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+AI-Incident-Resolution/models/*.pkl
+AI-Incident-Resolution/vectorstore/faiss_index/
+
+# Testing, logs & local tooling
+*.log
+.playwright-cli/
+.aistudio/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,8 @@
+{
+  "name": "AI Incident Resolution Assistant",
+  "description": "Multi-agent IT incident triage, log analysis, FAISS RAG retrieval, root cause analysis, automated resolution, and escalation workbench with complete 10-phase Python MLOps codebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

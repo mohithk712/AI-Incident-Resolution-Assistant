@@ -1,0 +1,10 @@
+2024-01-15 09:23:11 INFO  Application started successfully
+2024-01-15 09:24:33 WARNING  High memory usage detected: 87%
+2024-01-15 09:25:01 ERROR  Connection timeout: unable to reach database server
+2024-01-15 09:25:45 ERROR  VPN handshake failed: authentication error
+2024-01-15 09:26:12 INFO  Retry attempt 1 of 3
+2024-01-15 09:26:30 ERROR  DNS lookup failed for host: internal.company.com
+2024-01-15 09:27:00 WARNING  Disk usage at 91% on /dev/sda1
+2024-01-15 09:27:45 ERROR  Service unavailable: LDAP server not responding
+2024-01-15 09:28:10 CRITICAL  System out of memory: OOM killer activated
+2024-01-15 09:28:55 ERROR  SSL certificate expired for domain: api.company.com
